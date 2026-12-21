@@ -450,3 +450,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 @media(max-width:540px){.svsteps .steps{grid-template-columns:1fr}}
 .vcf{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #C9A56A80;border-radius:999px;color:var(--gold2)!important;font-weight:600;font-size:14.5px}
 .vcf:hover{background:var(--gold);color:var(--navy2)!important}
+
+footer .lbl{color:var(--gold);font-weight:700}
+.phone{white-space:nowrap;font-size:clamp(30px,5.4vw,64px)!important}

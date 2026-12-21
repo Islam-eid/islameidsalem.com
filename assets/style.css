@@ -287,3 +287,15 @@ input:hover,select:hover,textarea:hover{border-color:#C9A56A99}
 @media(max-width:1060px){nav.main .dnav-foot a{padding:10px 24px;font-size:16px;border:1.5px solid currentColor;border-radius:999px}nav.main .dnav-foot a.gold{border-color:var(--gold)}}
 input[aria-invalid=true]{border-color:#B4554F;box-shadow:0 0 0 3px #B4554F33}
 body.lock header{z-index:55}body.lock .fwa,body.lock .totop{opacity:0;pointer-events:none}
+
+/* typesetting: balanced headings, justified body paragraphs, no orphans */
+h1,h2,h3{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+.prose p,.ledger p,.svc>div>p,.tip p,.faq details p,.head p,.phero p,.lead,.trust p,.who-list p,.disc{text-align:justify;text-justify:inter-word;hyphens:none}
+.prose p{line-height:2;font-size:17.5px;max-width:40em}
+.prose p+p{margin-top:0}
+.prose p:not([style]){text-indent:1.6em;margin-top:14px}
+.prose h2+p{text-indent:0}
+:root[lang=en] .prose p:not([style]){line-height:1.8}
+.ledger p,.svc>div>p,.faq details p{line-height:1.95}
+.band p{text-wrap:balance}

@@ -6,39 +6,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- language (Arabic in HTML, English in data-en) ---------- */
-  const btn = $('#lang');
-  function setLang(l) {
-    root.lang = l;
-    root.dir = l === 'ar' ? 'rtl' : 'ltr';
-    $$('[data-en]').forEach(e => {
-      if (e.dataset.ar === undefined) e.dataset.ar = e.textContent;
-      e.textContent = l === 'en' ? e.dataset.en : e.dataset.ar;
-    });
-    $$('[data-en-ph]').forEach(e => {
-      if (e.dataset.arPh === undefined) e.dataset.arPh = e.placeholder;
-      e.placeholder = l === 'en' ? e.dataset.enPh : e.dataset.arPh;
-    });
-    $$('[data-en-label]').forEach(e => {
-      if (e.dataset.arLabel === undefined) e.dataset.arLabel = e.getAttribute('aria-label') || '';
-      e.setAttribute('aria-label', l === 'en' ? e.dataset.enLabel : e.dataset.arLabel);
-    });
-    const t = $('meta[name="title-en"]');
-    if (t) {
-      if (!root.dataset.arTitle) root.dataset.arTitle = document.title;
-      document.title = l === 'en' ? t.content : root.dataset.arTitle;
-    }
-    if (btn) { btn.textContent = l === 'ar' ? 'English' : 'العربية'; btn.lang = l === 'ar' ? 'en' : 'ar'; }
-    try { localStorage.setItem('ies-lang', l); } catch (e) {}
-  }
-  let start = 'ar';
-  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ies-lang') || 'ar'; } catch (e) {}
-  if (start === 'en') setLang('en');
-  if (btn) btn.addEventListener('click', () => {
-    const swap = () => setLang(root.lang === 'ar' ? 'en' : 'ar');
-    if (document.startViewTransition && !reduce) document.startViewTransition(swap); else swap();
-  });
-
   /* ---------- mobile drawer ---------- */
   const menu = $('#menu'), nav = $('#nav'), scrim = $('.scrim'), closeBtn = $('#close');
   function openNav(open) {
@@ -54,7 +21,7 @@
   if (scrim) scrim.addEventListener('click', () => openNav(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav && nav.classList.contains('open')) openNav(false); });
   if (nav) nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (nav.classList.contains('open')) openNav(false); }));
-  matchMedia('(min-width: 1061px)').addEventListener('change', e => { if (e.matches && nav.classList.contains('open')) openNav(false); });
+  matchMedia('(min-width: 1201px)').addEventListener('change', e => { if (e.matches && nav.classList.contains('open')) openNav(false); });
 
   /* ---------- scroll: header state, progress bar, back-to-top ---------- */
   const header = $('header'), prog = $('.progress'), top = $('.totop');
@@ -72,7 +39,7 @@
   if (top) top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
   /* ---------- reveal on scroll ---------- */
-  const groups = ['.head', '.ledger>li', '.steps li', '.svc', '.tip', '.faq details', '.trust>div', '.oc', '.who-list li', '.dl', '.split>*', '.cgrid>*', '.band .wrap>*', '.rest', '.more', '.disc', '.note', 'footer .wrap>div'];
+  const groups = ['.head', '.creds li', '.qcard', '.art', '.prose-a>*', '.ledger>li', '.steps li', '.svc', '.tip', '.faq details', '.trust>div', '.oc', '.who-list li', '.dl', '.split>*', '.cgrid>*', '.band .wrap>*', '.rest', '.more', '.disc', '.note', 'footer .wrap>div'];
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     groups.forEach(sel => {

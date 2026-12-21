@@ -106,7 +106,7 @@ footer h3{color:var(--gold2);font-size:16px;margin-bottom:12px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{text-decoration:none}footer a:hover{color:var(--onN)}
 footer .fb{display:flex;gap:14px;align-items:flex-start}
-footer .fb img{width:78px;height:auto;margin-top:6px}
+footer .fb img{width:78px;height:auto;margin-top:6px;flex-shrink:0}
 footer .fb b{display:block;color:var(--onN);font-size:18px}
 .copy{border-top:1px solid #ffffff14;grid-column:1/-1;padding-top:18px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}footer .fb{grid-column:1/-1}}

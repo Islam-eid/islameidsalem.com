@@ -134,9 +134,9 @@ html{scrollbar-color:var(--gold) var(--navy2)}
 
 /* header: glass, shrinks after scroll */
 header{background:none;transition:box-shadow .3s}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:#171D2Ce6;-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:background .3s}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy2);transition:background .3s}
 header .wrap{transition:min-height .3s}
-header.scrolled{box-shadow:0 10px 30px #0000004d}header.scrolled::before{background:#171D2Cf7}
+header.scrolled{box-shadow:0 10px 30px #0000004d}
 header.scrolled .wrap{min-height:60px}
 .brand img{transition:transform .6s cubic-bezier(.2,.8,.2,1),width .3s,height .3s}
 .brand:hover img{transform:scale(1.06)}
@@ -300,3 +300,13 @@ p{word-spacing:.02em}
 .ledger p,.svc>div>p{max-width:42em}
 .head p,.phero p{line-height:1.9}
 .band p{text-wrap:balance}
+
+/* header: solid brand navy, clearer menu text */
+header{background:var(--navy2);border-bottom:1px solid #C9A56A59}
+nav.main a{color:#E4DED3}
+nav.main a:hover{color:#fff}
+nav.main a[aria-current=page]{color:var(--gold)}
+.brand b{color:var(--gold)}
+.brand small{color:#CFC8BB}
+#lang{border-color:#C9A56A99}
+#lang:hover{background:var(--gold);color:var(--navy2);border-color:var(--gold)}

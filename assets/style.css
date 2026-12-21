@@ -50,7 +50,7 @@ nav.main a:hover{color:var(--onN)}
 
 /* page hero (inner pages) */
 .phero{background:var(--navy);color:var(--onN);position:relative;overflow:hidden}
-.phero::before,.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 47px,#C9A56A14 47px 48px);pointer-events:none}
+
 .phero .wrap{position:relative;padding-block:clamp(48px,7vw,84px)}
 .phero h1{font-size:clamp(34px,5vw,56px);display:inline-block;padding-bottom:12px;border-bottom:5px double var(--gold)}
 .phero p{color:var(--onNs);font-size:clamp(17px,1.9vw,19px);max-width:40em;margin-top:18px}

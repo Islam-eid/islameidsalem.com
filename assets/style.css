@@ -453,3 +453,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 
 footer .lbl{color:var(--gold);font-weight:700}
 .phone{white-space:nowrap;font-size:clamp(30px,5.4vw,64px)!important}
+
+.partner{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:24px;row-gap:6px;align-items:center;padding:22px 24px;margin:-16px 0 40px;background:#fff;border:1px solid var(--rule);border-inline-start:4px solid var(--gold);border-radius:10px}
+.partner img{grid-row:1/3;grid-column:1;width:110px;height:auto}
+.partner h3{font-size:17px;color:#7A5C2E}
+.partner p{color:var(--soft);line-height:1.8}
+@media(max-width:480px){.partner{grid-template-columns:1fr}.partner img{grid-row:auto}}

@@ -191,10 +191,7 @@ body.lock{overflow:hidden}
 @media(max-width:860px){.emblem{width:min(78%,360px)}.tag{font-size:12.5px;padding:4px 10px}}
 .hero h1{background:linear-gradient(100deg,#F7F3EC 40%,var(--gold2) 50%,#F7F3EC 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out 1s infinite}
 @keyframes sheen{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
-.cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:1;width:28px;height:44px;border:2px solid #C9A56A99;border-radius:14px;display:block}
-.cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold2);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{60%{transform:translateY(12px);opacity:0}61%{transform:none;opacity:0}100%{opacity:1}}
-@media(max-width:860px){.cue{display:none}}
+@media(max-width:860px){}
 
 /* hero entrance on load */
 .hero .who,.hero h1,.hero .lead,.hero .ctas,.phero .crumb,.phero h1,.phero p{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}

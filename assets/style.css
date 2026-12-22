@@ -456,3 +456,23 @@ footer .lbl{color:var(--gold);font-weight:700}
 .partner h3{font-size:17px;color:#7A5C2E}
 .partner p{color:var(--soft);line-height:1.8}
 @media(max-width:480px){.partner{grid-template-columns:1fr}.partner img{grid-row:auto}}
+
+/* hero emblem: services orbiting the logo */
+.emblem{container-type:inline-size}
+.orbit{position:absolute;inset:0;pointer-events:none;animation:spin 90s linear infinite,orbit-in 1.6s cubic-bezier(.2,.8,.2,1) .25s both}
+.orbit.o2{animation-duration:70s,1.6s;animation-direction:reverse,normal;animation-delay:0s,.55s}
+@keyframes orbit-in{from{scale:.15;opacity:0}}
+.pl{position:absolute;top:50%;left:50%;pointer-events:auto;text-decoration:none;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r) * -1cqw)) rotate(calc(-1 * var(--a)))}
+.o1 .pl{--r:47}.o2 .pl{--r:36}
+.pl span{display:block;white-space:nowrap;padding:7px 15px;border-radius:999px;background:#171D2Ce6;border:1px solid #C9A56A73;color:var(--gold2);font-weight:600;font-size:14px;line-height:1.4;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:unspin 90s linear infinite;transition:background .25s,color .25s,border-color .25s,box-shadow .25s,scale .25s}
+.o2 .pl span{animation-duration:70s;animation-direction:reverse}
+@keyframes unspin{to{rotate:-360deg}}
+.pl:hover span,.pl:focus-visible span{background:var(--gold);color:var(--navy2);border-color:var(--gold);box-shadow:0 0 0 6px #C9A56A33,0 10px 24px #00000066;scale:1.08}
+.pl:focus-visible{outline:none}
+.emblem:hover .orbit,.emblem:hover .pl span,.emblem:focus-within .orbit,.emblem:focus-within .pl span{animation-play-state:paused}
+@media(max-width:860px){.emblem{width:min(92%,420px)}.pl span{font-size:12px;padding:5px 10px}.o1 .pl{--r:46}.o2 .pl{--r:35}}
+
+.emblem{width:min(100%,440px)}
+.emblem img{width:44%}
+.o1 .pl{--r:45}
+@media(max-width:860px){.emblem{width:min(70vw,330px);margin-block:28px 18px}.o1 .pl{--r:45}.pl span{font-size:11.5px;padding:4px 9px}}

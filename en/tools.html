@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../assets/site.webmanifest">
 <link rel="preload" href="../assets/fonts/cairo-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=3f290bf5">
+<link rel="stylesheet" href="../assets/style.css?v=f258dbc2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
       <a href="method.html" style="--i:3">How we work</a>
       <div class="dd" style="--i:4">
         <div class="ddh"><a href="tools.html" aria-current="page"><span>Professional tools</span></a><button class="ddt" type="button" aria-expanded="false" aria-controls="ddm-tools" aria-label="Show professional tools"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
-        <div class="ddm" id="ddm-tools"><div class="ddi"><a href="tools.html#income" style="--k:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></span><span>Salary income tax calculator</span></a><a href="tools.html#vat" style="--k:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>VAT calculator</span></a><a href="tools.html#zakat" style="--k:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5v11"/></svg></span><span>Zakat calculator</span></a></div></div>
+        <div class="ddm" id="ddm-tools"><div class="ddi"><a href="invoice-audit.html" style="--k:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><span>E-invoice review</span></a><a href="gs1.html" style="--k:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>GS1 and item codes</span></a><a href="audit-sim.html" style="--k:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.6V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.4M22 9.5V15"/></svg></span><span>Audit simulator</span></a><a href="tools.html#income" style="--k:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></span><span>Salary income tax calculator</span></a><a href="tools.html#vat" style="--k:4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>VAT calculator</span></a><a href="tools.html#zakat" style="--k:5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5v11"/></svg></span><span>Zakat calculator</span></a></div></div>
       </div>
       <a href="insights.html" style="--i:5">Articles</a>
       <a href="faq.html" style="--i:6">FAQ</a>
@@ -68,6 +68,67 @@
   </div>
 </section>
 
+
+<section class="sec white tlsec" id="all-tools">
+  <div class="wrap">
+    <ol class="tlist">
+  <li class="tl-row">
+    <span class="tl-n">01</span>
+    <div class="tl-body">
+      <h3>E-invoice review</h3>
+      <p>Upload an Excel file of invoices; the tool checks it with accounting and tax rules and an Isolation Forest model to find unusual invoices, then gives you a printable report. Processing happens in your browser and no data is uploaded to any server.</p>
+      <ul class="tl-tags"><li><span>Isolation Forest</span></li><li><span>VAT and duplicate checks</span></li><li><span>Excel export and print</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="invoice-audit.html">Open the tool</a>
+  </li>
+  <li class="tl-row">
+    <span class="tl-n">02</span>
+    <div class="tl-body">
+      <h3>GS1 and item codes</h3>
+      <p>Work out check digits and draw barcodes, check codes and read their structure, and build EGS codes for item coding in the e-invoicing system.</p>
+      <ul class="tl-tags"><li><span>Barcode generation</span></li><li><span>Code structure</span></li><li><span>EGS codes</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="gs1.html">Open the tool</a>
+  </li>
+  <li class="tl-row">
+    <span class="tl-n">03</span>
+    <div class="tl-body">
+      <h3>Audit simulator</h3>
+      <p>A learning app that walks through the stages of an audit on a case company, with practical questions, an explanation for every answer and an assessment at the end. Suited to students and recent graduates.</p>
+      <ul class="tl-tags"><li><span>Six stages</span></li><li><span>Practical questions</span></li><li><span>Instant assessment</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="audit-sim.html">Start the simulation</a>
+  </li>
+  <li class="tl-row">
+    <span class="tl-n">04</span>
+    <div class="tl-body">
+      <h3>Salary income tax calculator</h3>
+      <p>Works out monthly and annual tax under the bands of Law 7 of 2024, with the tax on each band.</p>
+      <ul class="tl-tags"><li><span>Tax bands</span></li><li><span>Personal exemption</span></li><li><span>Monthly and annual</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="tools.html#income">Use the calculator</a>
+  </li>
+  <li class="tl-row">
+    <span class="tl-n">05</span>
+    <div class="tl-body">
+      <h3>VAT calculator</h3>
+      <p>Adds VAT to a price or takes it out, at 14%, 5% or 0%.</p>
+      <ul class="tl-tags"><li><span>Add VAT</span></li><li><span>Extract VAT</span></li><li><span>Three rates</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="tools.html#vat">Use the calculator</a>
+  </li>
+  <li class="tl-row">
+    <span class="tl-n">06</span>
+    <div class="tl-body">
+      <h3>Zakat calculator</h3>
+      <p>Works out the zakat base on wealth and trade goods and compares it with the nisab based on the gold price.</p>
+      <ul class="tl-tags"><li><span>Zakat base</span></li><li><span>Nisab</span></li><li><span>2.5%</span></li></ul>
+    </div>
+    <a class="btn line tl-btn" href="tools.html#zakat">Use the calculator</a>
+  </li>
+    </ol>
+  </div>
+</section>
 <div class="jbar"><div class="wrap jump scroll">
   <a href="#income">Income tax</a>
   <a href="#vat">VAT</a>
@@ -204,7 +265,7 @@
   </div>
   <div class="fbar">
     <div class="wrap">
-      <span>© <span id="yr">2026</span> <span>Islam Eid Salem</span></span>
+      <span>© <span id="yr">2026</span> <span>Islam Eid Salem</span>. <span>All rights reserved</span></span>
       <span class="ftag">Accurate numbers, clear reports</span>
       <a href="privacy.html">Privacy policy</a>
     </div>

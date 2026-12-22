@@ -145,3 +145,15 @@
     window.open(url, '_blank', 'noopener') || (location.href = url);
   });
 }
+
+/* professional tools dropdown */
+(() => {
+  document.querySelectorAll('nav.main .dd').forEach(dd => {
+    const btn = dd.querySelector('.ddt');
+    const set = on => { dd.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!dd.contains(e.target) && !matchMedia('(max-width:1200px)').matches) set(false); });
+    dd.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    dd.addEventListener('mouseleave', () => { if (!matchMedia('(max-width:1200px)').matches) set(false); });
+  });
+})();

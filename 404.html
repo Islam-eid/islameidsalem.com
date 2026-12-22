@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="preload" href="/assets/fonts/cairo-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=3f290bf5">
 </head>
 <body>
 <a class="skip" href="#main">تخطي إلى المحتوى</a>
@@ -36,7 +36,10 @@
       <a href="/about.html" style="--i:1">عن المكتب</a>
       <a href="/services.html" style="--i:2">الخدمات</a>
       <a href="/method.html" style="--i:3">منهجية العمل</a>
-      <a href="/tools.html" style="--i:4">الأدوات</a>
+      <div class="dd" style="--i:4">
+        <div class="ddh"><a href="/tools.html"><span>الأدوات المهنية</span></a><button class="ddt" type="button" aria-expanded="false" aria-controls="ddm-tools" aria-label="عرض الأدوات المهنية"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+        <div class="ddm" id="ddm-tools"><div class="ddi"><a href="/tools.html#income" style="--k:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg></span><span>حاسبة ضريبة الدخل على المرتبات</span></a><a href="/tools.html#vat" style="--k:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span>حاسبة ضريبة القيمة المضافة</span></a><a href="/tools.html#zakat" style="--k:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.4-2.5-1.2M12 6.5v11"/></svg></span><span>حاسبة الزكاة</span></a></div></div>
+      </div>
       <a href="/insights.html" style="--i:5">المقالات</a>
       <a href="/faq.html" style="--i:6">أسئلة شائعة</a>
       <a href="/contact.html" style="--i:7">تواصل</a>
@@ -86,7 +89,7 @@
           <li><a href="/about.html">عن المكتب</a></li>
           <li><a href="/services.html">الخدمات</a></li>
           <li><a href="/method.html">منهجية العمل</a></li>
-          <li><a href="/tools.html">الأدوات</a></li>
+          <li><a href="/tools.html">الأدوات المهنية</a></li>
           <li><a href="/insights.html">المقالات</a></li>
           <li><a href="/faq.html">أسئلة شائعة</a></li>
           <li><a href="/contact.html">تواصل</a></li>
@@ -117,6 +120,6 @@
 <button class="totop" type="button" aria-label="لأعلى الصفحة"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21"/><path d="M24 31V17m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AccountingService", "@id": "https://islameidsalem.com/#office", "name": "مكتب اسلام عيد سالم، محاسب ومراجع قانوني", "url": "https://islameidsalem.com/", "logo": "https://islameidsalem.com/assets/logo-tile.png", "image": "https://islameidsalem.com/assets/logo-tile.png", "telephone": "+201000047857", "address": {"@type": "PostalAddress", "streetAddress": "107 شارع التحرير، أعلى السجل التجاري", "addressLocality": "الإسماعيلية", "addressRegion": "الإسماعيلية", "addressCountry": "EG"}, "areaServed": ["الإسماعيلية", "مدن القناة"], "knowsLanguage": ["ar", "en"], "founder": {"@type": "Person", "name": "اسلام عيد سالم", "jobTitle": "محاسب ومراجع قانوني", "alumniOf": {"@type": "CollegeOrUniversity", "name": "جامعة الأزهر"}, "memberOf": [{"@type": "Organization", "name": "جمعية الضرائب المصرية"}, {"@type": "Organization", "name": "الجمعية العلمية للتشريع الضريبي"}, {"@type": "Organization", "name": "الجمعية المصرية للمالية العامة والضرائب"}, {"@type": "Organization", "name": "اتحاد المحاسبين والمراجعين العرب"}]}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "مراجعة الحسابات", "url": "https://islameidsalem.com/service-audit.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ضرائب الدخل والقيمة المضافة والإقرارات", "url": "https://islameidsalem.com/service-tax.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "فض المنازعات الضريبية", "url": "https://islameidsalem.com/service-tax-disputes.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "تأسيس الشركات", "url": "https://islameidsalem.com/service-formation.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "دراسات الجدوى", "url": "https://islameidsalem.com/service-feasibility.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "الفواتير الإلكترونية", "url": "https://islameidsalem.com/service-e-invoicing.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "إعداد القوائم المالية", "url": "https://islameidsalem.com/service-financial-statements.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "اعتماد التقارير المالية", "url": "https://islameidsalem.com/service-certification.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "إمساك الدفاتر المحاسبية", "url": "https://islameidsalem.com/service-bookkeeping.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "تحليل ومراجعة النظم المحاسبية", "url": "https://islameidsalem.com/service-accounting-systems.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "التأمينات الاجتماعية", "url": "https://islameidsalem.com/service-social-insurance.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "خدمات المقر الافتراضي", "url": "https://islameidsalem.com/service-virtual-office.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "القيد في سجل المصدرين والمستوردين", "url": "https://islameidsalem.com/service-trade-registers.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "القيد في الاتحاد المصري لمقاولي التشييد والبناء", "url": "https://islameidsalem.com/service-contractors-federation.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "استخراج التراخيص اللازمة للنشاط", "url": "https://islameidsalem.com/service-licences.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "الاستثمار الصناعي", "url": "https://islameidsalem.com/service-industrial-investment.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "خدمات الزكاة", "url": "https://islameidsalem.com/service-zakat.html"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "الاستشارات المالية والضريبية", "url": "https://islameidsalem.com/service-advisory.html"}}], "email": "info@islameidsalem.com"}</script>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=4fa9162f" defer></script>
 </body>
 </html>

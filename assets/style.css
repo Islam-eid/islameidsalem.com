@@ -522,3 +522,41 @@ footer .copy{display:none}
 :root[lang|=zh] .brand b{font-family:"Cinzel",serif}
 :root[lang|=zh] .steps li::before{content:counter(s);font-family:"Cinzel",serif}
 :root[lang|=zh] .hero h1{font-size:clamp(28px,4.4vw,56px)}
+
+/* ---- professional tools dropdown */
+nav.main .dd{position:relative}
+nav.main .ddh{display:flex;align-items:center}
+nav.main .ddt{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-start:-6px;padding:0;border:0;border-radius:50%;background:none;color:var(--onNs);cursor:pointer;transition:color .2s,background .2s}
+nav.main .ddt svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav.main .ddt:hover,nav.main .dd.open .ddt{color:var(--gold2);background:#C9A56A1A}
+nav.main .dd.open .ddt svg{transform:rotate(180deg)}
+nav.main .ddt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav.main .ddm{position:absolute;top:calc(100% + 10px);inset-inline-start:-8px;z-index:60;min-width:285px;padding:8px;background:var(--navy2);border:1px solid #C9A56A45;border-radius:14px;box-shadow:0 24px 50px #00000070;opacity:0;visibility:hidden;transform:translateY(10px) scale(.98);transform-origin:top;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+nav.main .ddm::before{content:"";position:absolute;inset-inline:0;top:-14px;height:14px}
+nav.main .ddm::after{content:"";position:absolute;top:-6px;inset-inline-start:28px;width:10px;height:10px;background:var(--navy2);border-top:1px solid #C9A56A45;border-inline-start:1px solid #C9A56A45;transform:rotate(45deg)}
+:root[dir=ltr] nav.main .ddm::after{transform:rotate(45deg)}
+nav.main .dd.open .ddm{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+nav.main .ddi a{display:flex;align-items:center;gap:12px;padding:10px 12px;font-size:15px;font-weight:600;border-radius:9px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .3s,background .2s,color .2s}
+nav.main .dd.open .ddi a{opacity:1;transform:none;transition-delay:calc(.05s + var(--k)*.06s),calc(.05s + var(--k)*.06s),0s,0s}
+nav.main .ddi a::after{display:none}
+nav.main .ddi a:hover,nav.main .ddi a:focus-visible{background:#C9A56A1A;color:var(--gold2)}
+nav.main .ddi .ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;border:1px solid #C9A56A55;color:var(--gold);flex:none;transition:background .2s,color .2s}
+nav.main .ddi .ico svg{width:17px;height:17px}
+nav.main .ddi a:hover .ico{background:var(--gold);color:var(--navy2)}
+@media(min-width:1201px){nav.main .dd:hover .ddm,nav.main .dd:focus-within .ddm{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}nav.main .dd:hover .ddi a,nav.main .dd:focus-within .ddi a{opacity:1;transform:none;transition-delay:calc(.05s + var(--k)*.06s),calc(.05s + var(--k)*.06s),0s,0s}nav.main .dd:hover .ddt svg{transform:rotate(180deg)}nav.main .dd:hover .ddt{color:var(--gold2)}}
+@media(max-width:1200px){
+ nav.main .dd{border-bottom:1px solid #ffffff12;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+ nav.main.open .dd{opacity:1;transform:none;transition-delay:calc(.08s + var(--i,0)*.045s)}
+ nav.main .ddh>a{flex:1;border-bottom:0;opacity:1;transform:none}
+ nav.main .ddt{width:40px;height:40px;margin:0;color:var(--gold)}
+ nav.main .ddt svg{width:18px;height:18px}
+ nav.main .ddm{position:static;display:grid;grid-template-rows:0fr;min-width:0;padding:0;margin:0;background:none;border:0;border-radius:0;box-shadow:none;opacity:1;visibility:visible;transform:none;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+ nav.main .ddm::before,nav.main .ddm::after{display:none}
+ nav.main .dd.open .ddm{grid-template-rows:1fr}
+ nav.main .ddi{overflow:hidden;min-height:0}
+ nav.main .ddi a{font-size:16px;padding:9px 6px;padding-inline-start:12px;border-bottom:0;color:#CFC8BC;white-space:normal;transform:translateY(-6px)}
+ nav.main .dd.open .ddi a:last-child{margin-bottom:10px}
+ nav.main .ddi .ico{width:28px;height:28px}
+}
+header .brand b,header .brand small{white-space:nowrap}
+@media(min-width:1201px) and (max-width:1380px){nav.main a{padding-inline:8px;font-size:15px}nav.main .ddt{margin-inline-start:-4px}}

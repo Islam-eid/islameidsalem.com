@@ -731,3 +731,9 @@ header .brand b,header .brand small{white-space:nowrap}
 /* name in Latin script: Title Case in Cairo (Cinzel renders lowercase as small caps) */
 :root:not([lang=ar]) .brand b,:root:not([lang=ar]) .hero h1,:root:not([lang=ar]) .fbrand b,:root:not([lang=ar]) .prose>h2:first-child{font-family:"Cairo",sans-serif;font-weight:700;letter-spacing:0}
 :root:not([lang=ar]) .brand b{font-size:18px}
+/* brand lockup: gold divider between mark and name, name and title set to one width */
+.brand{gap:14px}
+.brand>span{display:inline-flex;flex-direction:column;justify-content:center;padding-inline-start:14px;border-inline-start:1px solid #C9A56A8c;min-height:38px}
+.brand>span b,.brand>span small{width:max-content}
+@media(max-width:420px){header .brand small{display:block}header .brand img{width:44px}.brand>span{padding-inline-start:10px}.brand{gap:10px}}
+@media(max-width:420px){:root:not([lang=ar]) header .brand small{display:none}}

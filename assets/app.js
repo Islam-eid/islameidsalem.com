@@ -157,3 +157,23 @@
     dd.addEventListener('mouseleave', () => { if (!matchMedia('(max-width:1200px)').matches) set(false); });
   });
 })();
+
+/* brand lockup: make the name and the title under it the same width */
+(() => {
+  const fit = () => document.querySelectorAll('.brand>span').forEach(sp => {
+    const b = sp.querySelector('b'), s = sp.querySelector('small');
+    if (!b || !s || !s.offsetWidth) return;
+    b.style.fontSize = ''; s.style.fontSize = ''; s.style.letterSpacing = '';
+    const fb = parseFloat(getComputedStyle(b).fontSize), fs = parseFloat(getComputedStyle(s).fontSize);
+    let ns = fs * b.offsetWidth / s.offsetWidth;
+    if (ns >= 11 && ns <= 16) { s.style.fontSize = ns + 'px'; }
+    else {
+      ns = Math.min(16, Math.max(11, ns)); s.style.fontSize = ns + 'px';
+      b.style.fontSize = Math.min(26, fb * s.offsetWidth / b.offsetWidth) + 'px';
+    }
+    const gap = b.offsetWidth - s.offsetWidth, chars = s.textContent.length;
+    if (Math.abs(gap) > 1 && chars > 1) s.style.letterSpacing = (gap / chars) + 'px';
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+})();

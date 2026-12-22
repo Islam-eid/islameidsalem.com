@@ -132,11 +132,11 @@
     if (!nameEl.value.trim()) { nameEl.focus(); nameEl.setAttribute('aria-invalid', 'true'); return; }
     nameEl.removeAttribute('aria-invalid');
     const v = id => document.getElementById(id).value.trim();
-    const en = root.lang === 'en';
+    const lg = root.lang, T = (ar_, en_, zh_) => lg === 'ar' ? ar_ : (lg.startsWith('zh') ? zh_ : en_);
     const lines = [
-      (en ? 'Name: ' : 'الاسم: ') + v('f-name'),
-      (en ? 'Service: ' : 'الخدمة: ') + v('f-svc'),
-      v('f-act') ? (en ? 'Business: ' : 'النشاط: ') + v('f-act') : '',
+      T('الاسم: ', 'Name: ', '姓名：') + v('f-name'),
+      T('الخدمة: ', 'Service: ', '服务：') + v('f-svc'),
+      v('f-act') ? T('النشاط: ', 'Business: ', '业务类型：') + v('f-act') : '',
       v('f-msg')
     ].filter(Boolean);
     const url = 'https://wa.me/201000047857?text=' + encodeURIComponent(lines.join('\n'));

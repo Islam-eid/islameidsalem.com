@@ -1,6 +1,8 @@
 {
-  const ar = document.documentElement.lang === 'ar';
-  const loc = ar ? 'ar-EG' : 'en-US';
+  const lg = document.documentElement.lang;
+  const ar = lg === 'ar', zh = lg.startsWith('zh');
+  const loc = ar ? 'ar-EG' : (zh ? 'zh-CN' : 'en-US');
+  const tr = (a, e, z) => ar ? a : (zh ? z : e);
   const $ = id => document.getElementById(id);
   // Accept Arabic-Indic digits and thousands separators.
   const num = id => {
@@ -8,7 +10,7 @@
     const s = el.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫]/g, '.').replace(/[^0-9.]/g, '');
     const v = parseFloat(s); return isFinite(v) && v > 0 ? v : 0;
   };
-  const money = v => v.toLocaleString(loc, { maximumFractionDigits: 2, minimumFractionDigits: 0 }) + (ar ? ' جنيه' : ' EGP');
+  const money = v => v.toLocaleString(loc, { maximumFractionDigits: 2, minimumFractionDigits: 0 }) + tr(' جنيه', ' EGP', ' 埃镑');
   const pct = v => (v * 100).toLocaleString(loc, { maximumFractionDigits: 2 }) + '%';
 
   /* ---- Income tax: Article 8, Income Tax Law 91/2005 as replaced by Law 7/2024 ---- */
@@ -60,12 +62,12 @@
     const gold = num('z-gold'), nisab = gold * 85;
     const filled = ['z-cash', 'z-goods', 'z-recv'].some(id => num(id) > 0);
     $('z-base').textContent = filled ? money(Math.max(0, base)) : '—';
-    $('z-nisab').textContent = gold ? money(nisab) : (ar ? 'أدخل سعر الذهب' : 'Enter the gold price');
+    $('z-nisab').textContent = gold ? money(nisab) : tr('أدخل سعر الذهب', 'Enter the gold price', '请输入金价');
     let note = '', due = '—';
     if (filled && gold) {
-      if (base >= nisab) { due = money(base * .025); note = ar ? 'بلغ الوعاء النصاب، وتجب الزكاة متى حال عليه الحول.' : 'The base has reached the nisab; zakat is due once a lunar year has passed.'; }
-      else { due = money(0); note = ar ? 'الوعاء أقل من النصاب، فلا تجب الزكاة.' : 'The base is below the nisab, so no zakat is due.'; }
-    } else if (filled) note = ar ? 'أدخل سعر جرام الذهب لحساب النصاب.' : 'Enter the gold price to work out the nisab.';
+      if (base >= nisab) { due = money(base * .025); note = tr('بلغ الوعاء النصاب، وتجب الزكاة متى حال عليه الحول.', 'The base has reached the nisab; zakat is due once a lunar year has passed.', '计算基数已达到起征额，满一个太阴年即应缴纳天课。'); }
+      else { due = money(0); note = tr('الوعاء أقل من النصاب، فلا تجب الزكاة.', 'The base is below the nisab, so no zakat is due.', '计算基数低于起征额，无需缴纳天课。'); }
+    } else if (filled) note = tr('أدخل سعر جرام الذهب لحساب النصاب.', 'Enter the gold price to work out the nisab.', '请输入每克金价以计算起征额。');
     $('z-due').textContent = due;
     $('z-note').textContent = note;
   }

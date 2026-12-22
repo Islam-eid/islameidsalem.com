@@ -717,3 +717,13 @@ header .brand b,header .brand small{white-space:nowrap}
 .rout li span{font-weight:700;font-size:18px;color:#7A5C2E;white-space:nowrap}
 @media(min-width:1201px){nav.main .ddm{min-width:560px}nav.main .ddi{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}}
 .sec.white .cres .okc{color:#8FD9A6}.sec.white .cres .badc{color:#F5A3A3}
+/* drawer: straight separators and one current-page marker for every item */
+@media(max-width:1200px){
+ nav.main a{border-radius:0}
+ nav.main a[aria-current=page]{border-inline-start:0;padding-inline-start:18px;color:var(--gold2)}
+ nav.main a[aria-current=page]::after{display:block;content:"";position:absolute;inset-inline-start:0;inset-inline-end:auto;top:50%;bottom:auto;width:3px;height:22px;border-radius:2px;background:var(--gold);transform:translateY(-50%)}
+ nav.main .ddi a[aria-current=page]{padding-inline-start:12px}
+ nav.main .ddi a[aria-current=page]::after{display:none}
+ nav.main .ddt{color:var(--onNs)}
+ nav.main .dd.open .ddt,nav.main .dd:has(a[aria-current=page]) .ddt{color:var(--gold2)}
+}

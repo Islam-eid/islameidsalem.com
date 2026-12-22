@@ -113,7 +113,7 @@
   ];
 
   const L = {
-    hi: ['مرحبًا 👋 كيف يمكنني مساعدتك اليوم؟', 'Hello 👋 How can I help you today?', '您好 👋 今天有什么可以帮您？'],
+    hi: ['مرحبًا، كيف يمكنني مساعدتك اليوم؟', 'Hello, how can I help you today?', '您好，今天有什么可以帮您？'],
     title: ['مساعد المكتب', 'Office assistant', '事务所助手'],
     sub: ['اختر موضوعا لتظهر لك الأسئلة', 'Pick a topic to see the questions', '选择主题查看常见问题'],
     back: ['رجوع', 'Back', '返回'], home: ['كل الموضوعات', 'All topics', '全部主题'],

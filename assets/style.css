@@ -820,3 +820,13 @@ header .brand b,header .brand small{white-space:nowrap}
 .gs-list li>span{color:#2A2F3B}
 @media(max-width:560px){.gs-list li{align-items:flex-start;flex-direction:column;gap:6px}}
 .gsearch [hidden]{display:none!important}
+/* floating buttons: one size, one column, stacked (assistant above WhatsApp) */
+.fwa,.asst-btn{width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:2px solid var(--navy2);background:var(--gold);color:var(--navy2);box-shadow:0 10px 24px #141F3655}
+.fwa{left:18px;bottom:18px}
+.asst{left:18px;bottom:86px}
+.asst-btn svg{width:26px;height:26px}
+.fwa svg{width:26px;height:26px}
+.asst-btn:hover,.asst.on .asst-btn{background:var(--gold2);color:var(--navy2);transform:scale(1.06)}
+.asst-btn::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--gold);opacity:0}
+@media(max-width:480px){.fwa{left:14px;bottom:14px}.asst{left:14px;bottom:82px}.fwa,.asst-btn{width:56px;height:56px}}
+body.lock .asst{opacity:0;pointer-events:none}

@@ -522,27 +522,3 @@ footer .copy{display:none}
 :root[lang|=zh] .brand b{font-family:"Cinzel",serif}
 :root[lang|=zh] .steps li::before{content:counter(s);font-family:"Cinzel",serif}
 :root[lang|=zh] .hero h1{font-size:clamp(28px,4.4vw,56px)}
-
-/* ---- tools dropdown */
-nav.main .dd{position:relative;display:flex;align-items:center}
-nav.main .dd>a{display:inline-flex;align-items:center;gap:5px}
-nav.main .dd .caret{opacity:.75;transition:transform .25s}
-nav.main .dd:hover .caret,nav.main .dd:focus-within .caret{transform:rotate(180deg)}
-nav.main .ddm{position:absolute;top:100%;inset-inline-start:0;min-width:270px;padding:8px;margin-top:6px;background:var(--navy2);border:1px solid #C9A56A45;border-radius:12px;box-shadow:0 20px 44px #00000066;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .22s,visibility 0s .22s;z-index:60}
-nav.main .ddm::before{content:"";position:absolute;inset-inline:0;top:-12px;height:12px}
-nav.main .dd:hover .ddm,nav.main .dd:focus-within .ddm{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
-nav.main .ddm a{display:flex;align-items:center;gap:11px;padding:10px 12px;font-size:15px;font-weight:600;border-radius:8px;white-space:nowrap}
-nav.main .ddm a::after{display:none}
-nav.main .ddm a:hover,nav.main .ddm a:focus-visible{background:#C9A56A1A;color:var(--gold2)}
-nav.main .ddm .ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#C9A56A1F;color:var(--gold);flex:none}
-nav.main .ddm .ico svg{width:17px;height:17px}
-@media(max-width:1200px){
- nav.main .dd{display:block}
- nav.main .dd>a{display:flex;width:100%}
- nav.main .dd .caret{display:none}
- nav.main .ddm{position:static;opacity:1;visibility:visible;transform:none;min-width:0;margin:0;padding:4px 0 10px;background:none;border:0;border-bottom:1px solid #ffffff12;border-radius:0;box-shadow:none;transition:none}
- nav.main .ddm::before{display:none}
- nav.main .ddm a{font-size:16px;padding:9px 6px;padding-inline-start:18px;border-bottom:0;color:#CFC8BC;white-space:normal}
- nav.main .dd>a{border-bottom:0}
- nav.main .ddm .ico{width:26px;height:26px}
-}

@@ -687,3 +687,33 @@ header .brand b,header .brand small{white-space:nowrap}
   .inv-tbl{min-width:0;font-size:11px}
   body::before{content:"اسلام عيد سالم — محاسب ومراجع قانوني | تقرير فحص الفواتير";display:block;font-weight:700;margin-bottom:12px}
 }
+
+/* ---- financial tools */
+.cf-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+.btn.sm{padding:6px 14px;font-size:14px}
+.cf-rows{display:grid;gap:8px;margin-top:10px}
+.cf-row{display:grid;grid-template-columns:80px 1fr 34px;gap:8px;align-items:center}
+.cf-row span{font-weight:600;color:var(--navy);font-size:14px}
+.cf-row input{margin:0}
+.cf-row button{width:34px;height:34px;border-radius:50%;border:1px solid #E2D6C1;background:#fff;color:#8E1F1F;font-size:18px;cursor:pointer}
+.cf-chart small{display:block;color:#C9C3B8;margin:14px 0 8px}
+.cfb{display:flex;align-items:center;gap:6px;height:140px;position:relative;border-top:1px dashed #ffffff22;border-bottom:1px dashed #ffffff22}
+.cfb::before{content:"";position:absolute;inset-inline:0;top:50%;border-top:1px solid #ffffff40}
+.cfb i{flex:1;height:100%;position:relative}
+.cfb i::after{content:"";position:absolute;inset-inline:15%;height:calc(var(--h)/2);border-radius:3px}
+.cfb i.p::after{bottom:50%;background:linear-gradient(0deg,var(--gold),var(--gold2))}
+.cfb i.n::after{top:50%;background:#B8565688}
+.cfb em{position:absolute;bottom:-20px;inset-inline:0;text-align:center;font-style:normal;font-size:11px;color:#C9C3B8}
+.ratio-wrap{display:grid;grid-template-columns:minmax(280px,1fr) 1.3fr;gap:28px;align-items:start}
+@media(max-width:900px){.ratio-wrap{grid-template-columns:1fr}}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:480px){.rgrid{grid-template-columns:1fr}}
+.rout section{margin-bottom:18px;border:1px solid #E6DCCB;border-radius:16px;overflow:hidden;background:#fff}
+.rout h3{margin:0;padding:12px 18px;background:var(--navy);color:var(--gold2);font-size:17px}
+.rout ul{list-style:none;margin:0;padding:0}
+.rout li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 18px;border-top:1px solid #F0E8DA}
+.rout li b{display:block;color:var(--navy)}
+.rout li small{color:#6A6F7C;line-height:1.7}
+.rout li span{font-weight:700;font-size:18px;color:#7A5C2E;white-space:nowrap}
+@media(min-width:1201px){nav.main .ddm{min-width:560px}nav.main .ddi{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px}}
+.sec.white .cres .okc{color:#8FD9A6}.sec.white .cres .badc{color:#F5A3A3}

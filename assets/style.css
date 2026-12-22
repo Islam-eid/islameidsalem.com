@@ -737,3 +737,21 @@ header .brand b,header .brand small{white-space:nowrap}
 .brand>span b,.brand>span small{width:max-content}
 @media(max-width:420px){header .brand small{display:block}header .brand img{width:44px}.brand>span{padding-inline-start:10px}.brand{gap:10px}}
 @media(max-width:420px){:root:not([lang=ar]) header .brand small{display:none}}
+/* header bar: three balanced zones (brand | nav centred | languages) */
+@media(min-width:1201px){
+ header .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;min-height:80px}
+ header.scrolled .wrap{min-height:66px}
+ header .brand{justify-self:start}
+ nav.main{margin:0;gap:4px;justify-self:center}
+ nav.main a{font-size:16px;padding:10px 15px}
+ nav.main a::after{inset-inline:15px;bottom:3px}
+ nav.main .ddt{margin-inline-start:-10px}
+ .hbtns{justify-self:end;margin:0;gap:10px}
+ .lng{min-height:38px;padding:0 18px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;min-width:64px}
+}
+@media(min-width:1201px) and (max-width:1380px){
+ header .wrap{gap:18px}
+ nav.main a{font-size:15.5px;padding:10px 11px}
+ nav.main a::after{inset-inline:11px}
+ .lng{padding:0 14px;min-width:56px}
+}

@@ -479,3 +479,5 @@ footer .lbl{color:var(--gold);font-weight:700}
 
 /* the orbit is slow and calm, so it keeps turning even with reduced motion */
 @media (prefers-reduced-motion:reduce){.orbit{animation:spin 90s linear infinite!important}.pl span{animation:unspin 90s linear infinite!important}}
+
+.pl span{white-space:pre-line;text-align:center;line-height:1.35}

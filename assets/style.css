@@ -728,3 +728,6 @@ header .brand b,header .brand small{white-space:nowrap}
  nav.main .dd.open .ddt,nav.main .dd:has(a[aria-current=page]) .ddt{color:var(--gold2)}
 }
 .chips a{color:inherit;text-decoration:none}.chips li:has(a):hover{background:var(--gold);color:var(--navy)}.chips li:has(a){transition:background .2s,color .2s}
+/* name in Latin script: Title Case in Cairo (Cinzel renders lowercase as small caps) */
+:root:not([lang=ar]) .brand b,:root:not([lang=ar]) .hero h1,:root:not([lang=ar]) .fbrand b,:root:not([lang=ar]) .prose>h2:first-child{font-family:"Cairo",sans-serif;font-weight:700;letter-spacing:0}
+:root:not([lang=ar]) .brand b{font-size:18px}

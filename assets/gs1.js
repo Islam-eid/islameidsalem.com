@@ -67,7 +67,9 @@
   const pfxName = p => { const f = PFX.find(([a, b]) => p >= a && p <= b); return f ? tr(f[2], f[3], f[4]) : tr('جهة أخرى من أعضاء GS1', 'Another GS1 member organisation', '其他 GS1 成员组织'); };
 
   /* ---------- UI ---------- */
+  const DATA_URL = new URL('gpc-ar.json', document.currentScript ? document.currentScript.src : location.href).href;
   const tabs = [
+    ['search', tr('البحث عن الكود', 'Code search', '编码搜索')],
     ['gen', tr('رقم التحقق والباركود', 'Check digit and barcode', '校验码与条码')],
     ['read', tr('فحص كود وشرح بنيته', 'Check a code and read it', '校验并解读条码')],
     ['egs', tr('كود EGS للفاتورة الإلكترونية', 'EGS code for e-invoicing', '电子发票 EGS 编码')],
@@ -75,7 +77,17 @@
   ];
   root.innerHTML = `
     <div class="gtabs" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" type="button" data-t="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
-    <div class="gpanel" data-p="gen">
+    <div class="gpanel" data-p="search">
+      <div class="gsearch">
+        <label class="gs-box"><span class="sr">${tr('ابحث باسم الصنف أو الكود', 'Search by item name or code', '按商品名称或编码搜索')}</span>
+          <input id="s-q" type="search" autocomplete="off" placeholder="${tr('اكتب اسم الصنف أو جزءا منه أو رقم الكود، مثل: زيت، أحذية، 10000', 'Type an item name (in Arabic) or a code number, e.g. 10000', '输入商品名称（阿拉伯语）或编码，例如 10000')}"></label>
+        <p class="gs-meta" id="s-meta" aria-live="polite"></p>
+        <ol class="gs-list" id="s-list"></ol>
+        <button class="btn line" type="button" id="s-more" hidden style="color:var(--navy)">${tr('عرض المزيد', 'Show more', '显示更多')}</button>
+        <p class="fnote">${tr('أكواد تصنيف المنتجات العالمي GPC (Brick) المستخدمة في منظومة الفاتورة الإلكترونية، ويربط بها كل صنف عند تسجيله بكود GS1 أو EGS. الأسماء بالعربية، ويفضل الرجوع إلى بوابة مصلحة الضرائب لتأكيد الكود قبل التسجيل.', 'GS1 Global Product Classification (GPC brick) codes used in the e-invoicing system; every item registered with a GS1 or EGS code is linked to one. Names are in Arabic; confirm the code on the Tax Authority portal before registering.', '电子发票系统使用的 GS1 全球产品分类（GPC 细类）编码，以 GS1 或 EGS 编码登记的每个商品都需对应一个 GPC 编码。名称为阿拉伯语，登记前请在税务局门户网站确认。')}</p>
+      </div>
+    </div>
+    <div class="gpanel" data-p="gen" hidden>
       <div class="calc">
         <form class="cform" novalidate onsubmit="return false">
           <label>${tr('نوع الكود', 'Code type', '编码类型')}<select id="g-type">${Object.entries(TYPES).map(([n, l]) => `<option value="${n}"${n === '13' ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -176,4 +188,32 @@
   $('#e-copy').addEventListener('click', () => {
     navigator.clipboard?.writeText($('#e-out').textContent).then(() => { $('#e-copy').textContent = tr('تم النسخ', 'Copied', '已复制'); setTimeout(() => { $('#e-copy').textContent = tr('نسخ الكود', 'Copy the code', '复制编码'); }, 1600); });
   });
+
+  /* ---------- GPC code search ---------- */
+  const AN = s => String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').toLowerCase();
+  let DB = null, hits = [], shown = 0;
+  const load = () => DB ? Promise.resolve(DB) : fetch(DATA_URL).then(r => r.json()).then(d => (DB = d.map(([c, n]) => [String(c), n, AN(n)])));
+  const list = $('#s-list'), meta = $('#s-meta'), more = $('#s-more');
+  const row = ([c, n]) => `<li><button type="button" class="gs-copy" data-c="${c}" title="${tr('نسخ الكود', 'Copy the code', '复制编码')}"><b dir="ltr">${c}</b><span class="ic">⧉</span></button><span>${esc(n)}</span></li>`;
+  const page = () => { const nx = hits.slice(shown, shown + 60); list.insertAdjacentHTML('beforeend', nx.map(row).join('')); shown += nx.length; more.hidden = shown >= hits.length; };
+  const run = () => {
+    const q = AN($('#s-q').value).trim();
+    list.innerHTML = ''; shown = 0;
+    if (q.length < 2) { meta.textContent = DB ? tr(`${DB.length.toLocaleString('ar-EG')} كود متاح للبحث`, `${DB.length.toLocaleString()} codes available`, `共 ${DB.length.toLocaleString()} 个编码`) : ''; more.hidden = true; return; }
+    const terms = q.split(/\s+/).filter(Boolean);
+    hits = DB.filter(([c, , a]) => terms.every(t => /^\d+$/.test(t) ? c.startsWith(t) || c.includes(t) : a.includes(t)));
+    const t0 = terms.find(t => !/^\d+$/.test(t));
+    const sc = a => !t0 ? 0 : a.startsWith(t0) || a.startsWith('ال' + t0) ? 0 : new RegExp('(^|[\\s/(–-])(ال)?' + t0.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(a) ? 1 : 2;
+    hits.sort((x, y) => t0 ? sc(x[2]) - sc(y[2]) || x[1].length - y[1].length : x[0].localeCompare(y[0]));
+    meta.textContent = hits.length ? tr(`عدد النتائج: ${hits.length.toLocaleString('ar-EG')}`, `${hits.length.toLocaleString()} results`, `${hits.length.toLocaleString()} 条结果`) : tr('لا توجد نتائج. جرّب كلمة أقصر أو مرادفا آخر.', 'No results. Try a shorter word or another term (names are in Arabic).', '没有结果。请尝试更短的词或其他说法（名称为阿拉伯语）。');
+    page();
+  };
+  let tm; $('#s-q').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => load().then(run), 140); });
+  more.addEventListener('click', page);
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.gs-copy'); if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.c).then(() => { b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1400); });
+  });
+  load().then(run).catch(() => { meta.textContent = tr('تعذر تحميل قاعدة الأكواد، أعد تحميل الصفحة.', 'The code list could not load. Reload the page.', '编码数据加载失败，请刷新页面。'); });
 })();

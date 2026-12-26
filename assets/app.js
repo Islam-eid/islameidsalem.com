@@ -42,7 +42,7 @@
   /* ---------- entrances: titles by word, rules, steps, icons, blocks ---------- */
   root.classList.add('anim');
   // Arabic letters join, so titles are split by word, never by letter
-  const heads = [...$$('.head h2,.sgroup>h2,.svpage h2,.qcard h2')];
+  const heads = [...$$('.head h2,.sgb h2,.svpage h2,.qcard h2')];
   heads.forEach(h => {
     if (h.children.length) return;
     const words = h.textContent.trim().split(/\s+/);
@@ -53,7 +53,7 @@
   lists.forEach(l => [...l.children].forEach((li, k) => li.style.setProperty('--k', k)));
   const icons = [...$$('main .ico')];
   icons.forEach(i => i.querySelectorAll('svg *').forEach(x => x.setAttribute('pathLength', '1')));
-  const blocks = ['.creds li', '.qcard', '.art', '.ledger>li', '.sv', '.tl-row', '.faq details', '.trust>div', '.who-list li', '.dl', '.checks li', '.partner', '.split>*', '.band .wrap>*', '.rest', '.more', 'footer .wrap>div'];
+  const blocks = ['.creds li', '.qcard', '.art', '.ledger>li', '.sv', '.tl-row', '.faq details', '.trust>div', '.who-list li', '.dl', '.checks li', '.partner', '.sgb', '.split>*', '.band .wrap>*', '.rest', '.more', 'footer .wrap>div'];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;

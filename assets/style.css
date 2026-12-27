@@ -182,11 +182,6 @@ body.lock{overflow:hidden}
 .hero .wrap{z-index:1}
 .emblem{position:relative;aspect-ratio:1;width:min(100%,480px);margin-inline:auto;display:grid;place-items:center;transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .emblem img{width:50%;height:auto;filter:drop-shadow(0 22px 40px #00000080);animation:float 7s ease-in-out infinite}
-.ring{position:absolute;border-radius:50%;inset:0;border:1px solid #C9A56A55}
-.r2{inset:9%;border-color:#C9A56A33}
-.r3{inset:-3%;border:1px dashed #C9A56A59;animation:spin 60s linear infinite}
-.r3 i{position:absolute;top:50%;inset-inline-start:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 18px var(--gold)}
-.r1{animation:pulse 5s ease-in-out infinite}
 .tag{position:absolute;padding:6px 14px;border-radius:999px;background:#141F36d9;border:1px solid #C9A56A66;color:var(--gold2);font-weight:600;font-size:14px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:float 6s ease-in-out infinite}
 .t1{top:10%;inset-inline-start:2%}.t2{top:22%;inset-inline-end:-2%;animation-delay:-1.5s}.t3{bottom:20%;inset-inline-start:-3%;animation-delay:-3s}.t4{bottom:6%;inset-inline-end:8%;animation-delay:-4.5s}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -461,30 +456,15 @@ footer .lbl{color:var(--gold);font-weight:700}
 .partner p{color:var(--soft);line-height:1.8}
 @media(max-width:480px){.partner{grid-template-columns:1fr}.partner img{grid-row:auto}}
 
-/* hero emblem: services orbiting the logo */
 .emblem{container-type:inline-size}
-.orbit{position:absolute;inset:0;pointer-events:none;animation:spin 90s linear infinite,orbit-in 1.6s cubic-bezier(.2,.8,.2,1) .25s both}
-.orbit.o2{animation-duration:70s,1.6s;animation-direction:reverse,normal;animation-delay:0s,.55s}
-@keyframes orbit-in{from{scale:.15;opacity:0}}
-.pl{position:absolute;top:50%;left:50%;pointer-events:auto;text-decoration:none;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--r) * -1cqw)) rotate(calc(-1 * var(--a)))}
-.o1 .pl{--r:47}.o2 .pl{--r:36}
-.pl span{display:block;white-space:nowrap;padding:7px 15px;border-radius:999px;background:#141F36e6;border:1px solid #C9A56A73;color:var(--gold2);font-weight:600;font-size:14px;line-height:1.4;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:unspin 90s linear infinite;transition:background .25s,color .25s,border-color .25s,box-shadow .25s,scale .25s}
-.o2 .pl span{animation-duration:70s;animation-direction:reverse}
 @keyframes unspin{to{rotate:-360deg}}
-.pl:hover span,.pl:focus-visible span{background:var(--gold);color:var(--navy2);border-color:var(--gold);box-shadow:0 0 0 6px #C9A56A33,0 10px 24px #00000066;scale:1.08}
-.pl:focus-visible{outline:none}
-.orbit:has(.pl:hover) ,.orbit:has(.pl:hover) .pl span,.orbit:has(.pl:focus-visible),.orbit:has(.pl:focus-visible) .pl span{animation-play-state:paused}
-@media(max-width:860px){.emblem{width:min(92%,420px)}.pl span{font-size:12px;padding:5px 10px}.o1 .pl{--r:46}.o2 .pl{--r:35}}
+@media(max-width:860px){.emblem{width:min(92%,420px)}}
 
 .emblem{width:min(100%,440px)}
 .emblem img{width:44%}
-.o1 .pl{--r:45}
-@media(max-width:860px){.emblem{width:min(70vw,330px);margin-block:28px 18px}.o1 .pl{--r:45}.pl span{font-size:11.5px;padding:4px 9px}}
+@media(max-width:860px){.emblem{width:min(70vw,330px);margin-block:28px 18px}}
 
-/* the orbit is slow and calm, so it keeps turning even with reduced motion */
-@media (prefers-reduced-motion:reduce){.orbit{animation:spin 90s linear infinite!important}.pl span{animation:unspin 90s linear infinite!important}}
 
-.pl span{white-space:pre-line;text-align:center;line-height:1.35}
 
 /* ===== footer v2: one grid, aligned columns ===== */
 footer{font-size:15.5px;line-height:1.8}
@@ -955,7 +935,7 @@ main :is(.sv,.art,.qcard,.dl,.glearn article,.inv-how>div,.who-list li,.trust>di
 /* ---- hero: enters once, then rests */
 .hero h1{background:none;color:var(--onN);border-bottom:0;position:relative;padding-bottom:20px;animation:rise .8s var(--ease) .08s both}
 .hero h1::after{content:"";position:absolute;inset-inline:0;bottom:0;height:8px;border-block:2.5px solid var(--gold);transform-origin:var(--o);animation:rule 1.2s var(--ease) .5s both}
-.emblem img{animation:none}.r1{animation:none}
+.emblem img{animation:none}
 .fwa::before{animation-iteration-count:3}
 
 /* ---- nav: one gold marker glides between the items */
@@ -1033,7 +1013,6 @@ main .cres{min-width:0;max-width:100%;overflow-x:auto}
 .phero.has-pic .wrap::after{opacity:1;width:min(210px,17vw);filter:drop-shadow(0 16px 30px #0009)}
 .sec.dark.has-pic .bgp::after,.band.has-pic .bgp::after{background:linear-gradient(#141F36e0,#1B2A48c9 50%,#141F36e6)}
 main .sec.dark.has-pic .trust>div{background:#141F36b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.pl span{background:#141F36}
 
 /* picture frames share the card corner and one slow zoom */
 .th,.cv,.sgb,.desk{display:block;position:relative;overflow:hidden;border-radius:var(--r);background:var(--navy)}
@@ -1082,3 +1061,15 @@ main .art,main .who-list li{padding-top:0!important}
 .has-pic :is(.head p,.trust p,.steps p,.band p),.band.has-pic p{color:#D5DAE6}
 .has-pic .ledger p{color:#D5DAE6!important}
 @media(min-width:761px) and (max-width:900px){:root .hero.has-pic .bgp::after{background:linear-gradient(#141F36c9,#141F369e 50%,#141F36d9)}}
+
+/* =====================================================================
+   Hero neurons: drawn on canvas between the photo and the words
+   ===================================================================== */
+.hero.has-pic{position:relative;isolation:isolate}
+.neuro{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .emblem{width:100%;aspect-ratio:auto;height:clamp(320px,36vw,470px);margin:0;container-type:normal}
+.hero .emblem img{width:min(210px,52%);transition:filter .5s;filter:drop-shadow(0 0 calc(var(--fire,0)*18px) #DDC08E99) drop-shadow(0 14px 30px #000a)}
+:root .hero.has-pic .bgp::after{background:linear-gradient(var(--sd),#141F36f2 0,#141F36d1 42%,#141F369e 75%,#141F36b8 100%),linear-gradient(to bottom,#141F36b3,transparent 46%),linear-gradient(to top,#141F36d9,transparent 30%)}
+@media(max-width:860px){.hero .emblem{height:330px}.hero .emblem img{width:170px}}
+@media(max-width:900px){:root .hero.has-pic .bgp::after{background:linear-gradient(#141F36e0,#141F36b8 50%,#141F36e0)}}
+@media print{.neuro{display:none}}

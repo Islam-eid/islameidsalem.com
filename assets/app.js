@@ -8,14 +8,17 @@
 
   /* ---------- mobile drawer ---------- */
   const menu = $('#menu'), nav = $('#nav'), scrim = $('.scrim'), closeBtn = $('#close');
+  const more = $('.more-t'), phone = matchMedia('(max-width: 860px)');
   function openNav(open) {
     if (!nav) return;
+    nav.style.translate = ''; if (more) more.setAttribute('aria-expanded', open);
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', open);
     body.classList.toggle('lock', open);
     if (open) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('on')); (closeBtn || nav.querySelector('a')).focus(); }
-    else { scrim.classList.remove('on'); setTimeout(() => { if (!nav.classList.contains('open')) scrim.hidden = true; }, 350); menu.focus({ preventScroll: true }); }
+    else { scrim.classList.remove('on'); setTimeout(() => { if (!nav.classList.contains('open')) scrim.hidden = true; }, 350); (phone.matches && more ? more : menu).focus({ preventScroll: true }); }
   }
+  if (more) more.addEventListener('click', () => openNav(!nav.classList.contains('open')));
   if (menu) menu.addEventListener('click', () => openNav(!nav.classList.contains('open')));
   if (closeBtn) closeBtn.addEventListener('click', () => openNav(false));
   if (scrim) scrim.addEventListener('click', () => openNav(false));
@@ -188,6 +191,65 @@
     'ResizeObserver' in window ? new ResizeObserver(fit).observe(hero) : (fit(), addEventListener('resize', fit));
   }
 
+  /* ---------- phone app: sheet drag, back, title in the bar, install, offline ---------- */
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  root.classList.toggle('app', standalone);
+  const grip = $('.dnav-head');
+  if (grip) {
+    let y0 = null, dy = 0;
+    grip.addEventListener('pointerdown', e => { if (!phone.matches || e.target.closest('button')) return; y0 = e.clientY; dy = 0; grip.setPointerCapture(e.pointerId); nav.style.transition = 'none'; });
+    grip.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); nav.style.translate = '0 ' + dy + 'px'; });
+    const end = () => { if (y0 === null) return; y0 = null; nav.style.transition = ''; if (dy > 80) openNav(false); else nav.style.translate = ''; };
+    grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+  }
+  const back = $('.aback');
+  if (back) back.addEventListener('click', e => { // go back when the previous page is the parent page, otherwise open the parent
+    const n = self.navigation, prev = n && n.canGoBack && n.entries()[n.currentEntry.index - 1];
+    if (prev && prev.url && new URL(prev.url).pathname.replace(/index\.html$/, '') === new URL(back.href).pathname.replace(/index\.html$/, '')) { e.preventDefault(); history.back(); }
+  });
+  const pageTitle = $('.phero h1');
+  if (pageTitle && 'IntersectionObserver' in window) new IntersectionObserver(e => body.classList.toggle('t-on', !e[0].isIntersecting && e[0].boundingClientRect.top < 80), { rootMargin: '-64px 0px 0px 0px' }).observe(pageTitle);
+  $$('.tabs a[aria-current=page]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }));
+  const quick = $('.quick'); // the assistant button steps aside while the quick tools are on screen
+  if (quick && 'IntersectionObserver' in window) new IntersectionObserver(e => body.classList.toggle('q-in', e[0].isIntersecting)).observe(quick);
+  const seg = $('.seg');
+  if (seg && 'IntersectionObserver' in window) {
+    const tabs = [...seg.children], mark = id => tabs.forEach(a => { const on = a.hash === '#' + id; if (on && !a.classList.contains('on') && phone.matches) seg.scrollTo({ left: a.offsetLeft - (seg.clientWidth - a.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); a.classList.toggle('on', on); });
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && mark(e.target.id)), { rootMargin: '-25% 0px -65% 0px' });
+    tabs.forEach(a => { const g = $(a.hash); if (g) io.observe(g); });
+  }
+  const asstRow = $('.sx-asst'); if (asstRow) asstRow.addEventListener('click', () => { openNav(false); setTimeout(() => { const b = $('.asst-btn'); if (b && !$('.asst').classList.contains('on')) b.click(); }, 260); });
+  const inst = $('.inst'), instRow = $('.sx-inst'), tip = $('.sx-tip');
+  if (inst && instRow) {
+    let ask = null; const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (standalone) instRow.hidden = true;
+    let views = 1; try { views = +(sessionStorage.getItem('ies-v') || 0) + 1; sessionStorage.setItem('ies-v', views); } catch { /* private mode */ }
+    const offer = () => { if (!standalone && phone.matches && views >= 2 && Date.now() - (+store.get('ies-inst') || 0) > 30 * 864e5) setTimeout(() => { inst.hidden = false; requestAnimationFrame(() => inst.classList.add('on')); }, 1500); };
+    const hide = () => { inst.classList.remove('on'); setTimeout(() => { inst.hidden = true; }, 350); store.set('ies-inst', Date.now()); };
+    const install = async () => {
+      if (ask) { const p = ask; ask = null; p.prompt(); await p.userChoice.catch(() => {}); hide(); return; }
+      hide(); if (!nav.classList.contains('open')) openNav(true);
+      tip.textContent = ios ? tip.dataset.ios : tip.dataset.other; tip.hidden = false; tip.scrollIntoView({ block: 'nearest' });
+    };
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; offer(); });
+    addEventListener('appinstalled', () => { hide(); instRow.hidden = true; });
+    if (ios) offer();
+    instRow.addEventListener('click', install); $('.inst-go').addEventListener('click', install); $('.inst-x').addEventListener('click', hide);
+  }
+  const toast = $('.toast'), net = () => { if (toast) toast.hidden = navigator.onLine; };
+  addEventListener('offline', net); addEventListener('online', net); if (!navigator.onLine) net();
+  if ('serviceWorker' in navigator && /(^|\.)islameidsalem\.com$|^localhost$/.test(location.hostname)) addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('/sw.js'); const r = await navigator.serviceWorker.ready;
+      if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => {
+        const list = [...new Set([...$$('.tabs a,nav.main a')].filter(a => a.origin === location.origin).map(a => a.origin + a.pathname))];
+        const files = [...$$('script[src],link[rel=stylesheet]')].map(x => x.src || x.href).filter(u => u.startsWith(location.origin));
+        r.active.postMessage({ warm: [...files, ...list] });
+      }, 3000);
+    } catch { /* the site works without it */ }
+  });
+
   /* ---------- cards: glow follows the pointer; buttons: fill starts at the pointer ---------- */
   if (finePointer) {
     const CARD = '.sv,.art,.qcard,.dl,.who-list li,.trust>div,.glearn article,.inv-how>div';
@@ -229,7 +291,7 @@
   let picked = null;
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); picked = a && !a.hash && a.origin === location.origin ? a : null; });
   addEventListener('pageswap', e => {
-    if (!e.viewTransition || !picked) return;
+    if (!e.viewTransition || !picked || phone.matches) return;
     const box = picked.closest('.sv,.art,.tl-row,.ledger>li'), t = box && box.querySelector('h3,.art-t');
     if (!t) return;
     const h = $('.phero h1'); if (h) h.style.viewTransitionName = 'none';

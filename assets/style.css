@@ -1063,12 +1063,12 @@ main .art,main .who-list li{padding-top:0!important}
 @media(min-width:761px) and (max-width:900px){:root .hero.has-pic .bgp::after{background:linear-gradient(#141F36c9,#141F369e 50%,#141F36d9)}}
 
 /* =====================================================================
-   Hero neurons: drawn on canvas between the photo and the words
+   Hero network (dots and links): drawn on canvas between the photo and the words
    ===================================================================== */
 .hero.has-pic{position:relative;isolation:isolate}
 .neuro{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero .emblem{width:100%;aspect-ratio:auto;height:clamp(320px,36vw,470px);margin:0;container-type:normal}
-.hero .emblem img{width:min(210px,52%);transition:filter .5s;filter:drop-shadow(0 0 calc(var(--fire,0)*18px) #DDC08E99) drop-shadow(0 14px 30px #000a)}
+.hero .emblem img{width:min(210px,52%);transition:filter .5s;filter:drop-shadow(0 14px 30px #000a)}
 :root .hero.has-pic .bgp::after{background:linear-gradient(var(--sd),#141F36f2 0,#141F36d1 42%,#141F369e 75%,#141F36b8 100%),linear-gradient(to bottom,#141F36b3,transparent 46%),linear-gradient(to top,#141F36d9,transparent 30%)}
 @media(max-width:860px){.hero .emblem{height:330px}.hero .emblem img{width:170px}}
 @media(max-width:900px){:root .hero.has-pic .bgp::after{background:linear-gradient(#141F36e0,#141F36b8 50%,#141F36e0)}}

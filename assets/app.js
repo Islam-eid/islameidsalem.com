@@ -94,132 +94,92 @@
     });
   });
 
-  /* ---------- hero neurons: cells wake near the pointer and pass the signal on to the logo ---------- */
+  /* ---------- hero network: dots and links; the pointer pulls the links apart, then they join again ---------- */
   const cv = $('.neuro');
   if (cv && cv.getContext) {
     const hero = cv.closest('.hero'), logo = $('.emblem img'), text = $('.hero h1').parentElement, c = cv.getContext('2d');
-    const TAU = Math.PI * 2, REST = '#8FA3CF', GOLD = '#DDC08E';
-    let W, H, dpr, cells = [], axons = [], sparks = [], core, mouse = null, raf = 0, seen = true, last = 0, next = 1200, fire = 0;
+    const TAU = Math.PI * 2, REST = '#9DB0DA', GOLD = '#DDC08E';
+    let W, H, dpr, dots = [], links = [], waves = [], core, mouse = null, raf = 0, seen = true, last = 0, reach = 170;
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const mix = (a, b, t) => a + (b - a) * t;
-
-    // one cell drawn once: a soft body whose branches taper and fork, in a resting and an awake colour
-    const paint = (r, col, s0, glow) => {
-      const R = r * 9, k = document.createElement('canvas'); k.width = k.height = Math.ceil(R * 2 * dpr);
-      const g = k.getContext('2d'); g.scale(dpr, dpr); g.translate(R, R); g.lineCap = 'round'; g.strokeStyle = g.fillStyle = col;
-      const keep = seed; seed = s0;
-      const branch = (x, y, a, len, w, depth) => {
-        const n = 9; let turn = (rnd() - .5) * .16;
-        for (let i = 0; i < n; i++) {
-          const f = 1 - i / n * .62; a += turn + (rnd() - .5) * .34;
-          const nx = x + Math.cos(a) * len / n, ny = y + Math.sin(a) * len / n;
-          g.globalAlpha = .35 + .6 * f * (depth ? .7 : 1); g.lineWidth = Math.max(.5, w * f);
-          g.beginPath(); g.moveTo(x, y); g.lineTo(nx, ny); g.stroke(); x = nx; y = ny;
-          if (depth < 2 && (i === 3 || i === 6)) branch(x, y, a + (rnd() < .5 ? -1 : 1) * (.5 + rnd() * .5), len * (.5 - depth * .1), w * f * .7, depth + 1);
-        }
-        g.globalAlpha = .8; g.beginPath(); g.arc(x, y, Math.max(.8, w * .32), 0, TAU); g.fill();
-      };
-      if (glow) { const h = g.createRadialGradient(0, 0, 0, 0, 0, r * 5); h.addColorStop(0, '#C9A56A66'); h.addColorStop(1, '#C9A56A00'); g.fillStyle = h; g.beginPath(); g.arc(0, 0, r * 5, 0, TAU); g.fill(); g.fillStyle = col; }
-      const m = 5 + Math.floor(rnd() * 2), a0 = rnd() * TAU, pts = [];
-      for (let i = 0; i < m; i++) { const a = a0 + i / m * TAU + (rnd() - .5) * .5; pts.push(a); branch(Math.cos(a) * r * .8, Math.sin(a) * r * .8, a, r * (4.2 + rnd() * 2.2), r * .5, 0); }
-      g.globalAlpha = 1; g.beginPath(); // body bulges toward each branch
-      for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU; let q = r * .92; pts.forEach(p => { const d = Math.cos(a - p); if (d > .7) q += r * .55 * ((d - .7) / .3) ** 2; }); g[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); }
-      g.fill();
-      g.fillStyle = '#141F36'; g.globalAlpha = .6; g.beginPath(); g.arc(0, 0, r * .46, 0, TAU); g.fill();
-      g.fillStyle = col; g.globalAlpha = 1; g.beginPath(); g.arc(-r * .06, -r * .06, r * .2, 0, TAU); g.fill();
-      seed = keep; return { k, R };
-    };
 
     const build = () => {
       const h = hero.getBoundingClientRect(), box = e => { const r = e.getBoundingClientRect(); return { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top }; };
-      W = h.width; H = h.height; dpr = Math.min(devicePixelRatio || 1, 1.75);
+      W = h.width; H = h.height; dpr = Math.min(devicePixelRatio || 1, 2);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      const em = $('.emblem'), q = box(em), T = box(text), small = W < 861, lw = logo.offsetWidth, lh = logo.offsetHeight;
-      core = { x: (q.l + q.r) / 2, y: (q.t + q.b) / 2, rx: lw * .5 + 8, ry: lh * .5 + 8 };
-      seed = 11; cells = []; axons = []; sparks = [];
-      const want = small ? 28 : Math.round(Math.min(44, W * H / 24000)), gap = small ? 62 : 104;
-      for (let i = 0; i < 2600 && cells.length < want; i++) {
+      const small = W < 861, q = box($('.emblem')), T = box(text), inText = (x, y) => x > T.l - 16 && x < T.r + 16 && y > T.t - 8 && y < T.b + 8;
+      core = { x: (q.l + q.r) / 2, y: (q.t + q.b) / 2, rx: logo.offsetWidth * .5 + 14, ry: logo.offsetHeight * .5 + 14 };
+      reach = small ? 105 : 170; seed = 23; dots = []; links = []; waves = [];
+      const gap = small ? 40 : 56, want = Math.min(190, Math.round(W * H / (small ? 3800 : 6200)));
+      for (let i = 0; i < 7000 && dots.length < want; i++) {
         const x = rnd() * W, y = rnd() * H;
-        const inText = x > T.l - 24 && x < T.r + 24 && y > T.t - 14 && y < T.b + 14;
-        if (inText || Math.hypot((x - core.x) / (core.rx + (small ? 26 : 46)), (y - core.y) / (core.ry + (small ? 26 : 46))) < 1) continue;
-        const near = Math.max(0, 1 - Math.hypot(x - core.x, y - core.y) / (small ? 260 : 460)), need = gap * mix(1.35, .92, near);
-        if (cells.some(o => Math.hypot(o.x - x, o.y - y) < need)) continue;
-        const r = (small ? 4.2 : 5.2) + rnd() * (small ? 2.6 : 4.6) * mix(.5, 1, near), s = 1 + Math.floor(rnd() * 1e6);
-        // cells beside the words stay faint
-        const side = x > T.l - 60 && x < T.r + 60 ? .4 : mix(.62, 1, near);
-        cells.push({ x, y, bx: x, by: y, r, dim: side, e: 0, wait: 0, ph: rnd() * TAU, out: [], a: paint(r, REST, s, false), b: paint(r, GOLD, s, true) });
+        if (inText(x, y) || Math.hypot((x - core.x) / (core.rx + 10), (y - core.y) / (core.ry + 10)) < 1) continue;
+        if (dots.some(o => Math.hypot(o.bx - x, o.by - y) < gap)) continue;
+        const hub = rnd() < .16;
+        dots.push({ x, y, bx: x, by: y, vx: 0, vy: 0, r: hub ? 4 + rnd() * 1.6 : 1.7 + rnd() * 1.3, hub, dim: x > T.l - 40 && x < T.r + 40 ? .5 : 1, ph: rnd() * TAU, hot: 0 });
       }
-      const link = (a, b) => { const o = { a, b, bend: (rnd() - .5) * .5, e: 0 }; axons.push(o); a.out.push(o); if (b.out) b.out.push(o); };
-      cells.forEach((a, i) => cells.map((b, j) => ({ b, j, d: Math.hypot(a.x - b.x, a.y - b.y) })).filter(o => o.j !== i).sort((m, n) => m.d - n.d).slice(0, 3)
-        .forEach(o => { if (o.d < gap * 2.3 && !axons.some(x => (x.a === a && x.b === o.b) || (x.b === a && x.a === o.b))) link(a, o.b); }));
-      [...cells].sort((a, b) => Math.hypot(a.x - core.x, a.y - core.y) - Math.hypot(b.x - core.x, b.y - core.y)).slice(0, small ? 5 : 8).forEach(a => link(a, core));
-      if (location.hash === '#neuro-test') window.__neuro = { cells, axons, sparks: () => sparks.length, get mouse() { return mouse; } };
-    };
-
-    // where an axon starts, bends and ends right now
-    const path = o => {
-      let { x, y } = o.b; const a = o.a;
-      if (o.b === core) { const t = Math.atan2((a.y - core.y) / core.ry, (a.x - core.x) / core.rx); x = core.x + Math.cos(t) * core.rx; y = core.y + Math.sin(t) * core.ry; }
-      const dx = x - a.x, dy = y - a.y; return [a.x, a.y, a.x + dx * .5 - dy * o.bend, a.y + dy * .5 + dx * o.bend, x, y];
-    };
-    const at = (p, t) => { const u = 1 - t; return [u * u * p[0] + 2 * u * t * p[2] + t * t * p[4], u * u * p[1] + 2 * u * t * p[3] + t * t * p[5]]; };
-    const excite = (n, now, hops) => {
-      if (n === core) { fire = 1; return; }
-      if (now < n.wait) return;
-      n.e = 1; n.wait = now + 900;
-      if (hops > 0 && sparks.length < 90) n.out.forEach(o => sparks.push({ o, rev: o.b === n, t: 0, v: 1 / (420 + rnd() * 380), hops: hops - 1 }));
+      const add = (a, b) => links.push({ a, b, d: Math.hypot(a.x - b.x, a.y - b.y), on: 1, cut: false, hot: 0, wait: 0 });
+      dots.forEach((a, i) => dots.map((b, k) => ({ b, k, d: Math.hypot(a.x - b.x, a.y - b.y) })).filter(o => o.k !== i && o.d < gap * 2.5).sort((m, n) => m.d - n.d).slice(0, a.hub ? 6 : 3)
+        .forEach(o => { if (!links.some(l => (l.a === a && l.b === o.b) || (l.b === a && l.a === o.b)) && !inText((a.x + o.b.x) / 2, (a.y + o.b.y) / 2)) add(a, o.b); }));
+      // the closest dots hold on to the edge of the logo
+      [...dots].sort((a, b) => Math.hypot(a.x - core.x, a.y - core.y) - Math.hypot(b.x - core.x, b.y - core.y)).slice(0, small ? 8 : 14).forEach(a => {
+        const t = Math.atan2((a.y - core.y) / core.ry, (a.x - core.x) / core.rx), x = core.x + Math.cos(t) * core.rx, y = core.y + Math.sin(t) * core.ry;
+        add(a, { x, y, bx: x, by: y, fixed: true, dim: 1, hot: 0 });
+      });
+      if (location.hash === '#net-test') window.__net = { dots, get links() { return links; } };
     };
 
     const frame = now => {
-      raf = 0; const dt = Math.min(50, now - last || 16); last = now;
+      raf = 0; const dt = Math.min(40, now - last || 16) / 16.7; last = now;
+      let busy = waves.length > 0;
+      waves = waves.filter(w => (w.r += 13 * dt) < w.max);
+      dots.forEach(n => {
+        let tx = n.bx, ty = n.by, heat = 0;
+        if (!reduce) { tx += Math.sin(now / 2300 + n.ph) * 6; ty += Math.cos(now / 2700 + n.ph * 1.6) * 6; }
+        n.vx += (tx - n.x) * .012 * dt; n.vy += (ty - n.y) * .012 * dt;
+        if (mouse) {
+          const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / reach);
+          if (f) { n.vx += dx / d * f * 1.9 * dt; n.vy += dy / d * f * 1.9 * dt; heat = Math.min(1, f * 1.8); }
+        }
+        waves.forEach(w => { const dx = n.x - w.x, dy = n.y - w.y, d = Math.hypot(dx, dy) || 1; if (Math.abs(d - w.r) < 26) { const f = 1 - w.r / w.max; n.vx += dx / d * 3.2 * f * dt; n.vy += dy / d * 3.2 * f * dt; heat = Math.max(heat, f); } });
+        const k = Math.pow(.88, dt); n.vx *= k; n.vy *= k; n.x += n.vx * dt; n.y += n.vy * dt;
+        n.hot = Math.max(heat, n.hot * Math.pow(.965, dt));
+        if (n.hot > .01 || Math.abs(n.vx) + Math.abs(n.vy) > .03) busy = true;
+      });
       c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.lineCap = 'round';
-      if (!reduce && now > next) { next = now + 1500 + rnd() * 1500; excite(cells[Math.floor(rnd() * cells.length)], now, 2); }
-      let busy = sparks.length > 0 || fire > .01;
-      const reach = W < 861 ? 130 : 210;
-      cells.forEach(n => {
-        let tx = n.bx, ty = n.by, near = 0;
-        if (!reduce) { tx += Math.sin(now / 2600 + n.ph) * 5; ty += Math.cos(now / 3100 + n.ph * 1.7) * 5; }
-        if (mouse) { const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy) || 1; near = Math.max(0, 1 - d / reach); near *= near * (3 - 2 * near); tx += dx / d * near * 22; ty += dy / d * near * 22; }
-        const f = 1 - Math.exp(-dt / 160); n.x += (tx - n.x) * f; n.y += (ty - n.y) * f;
-        n.e = Math.max(n.e * Math.exp(-dt / 620), near); n.near = near;
-        if (near > .45) excite(n, now, 2);
-        if (n.e > .01 || Math.abs(tx - n.x) > .2) busy = true;
+      links.forEach(l => {
+        const { a, b } = l, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+        let hit = d > l.d * 1.45 + 14;
+        if (mouse && !hit) { const t = Math.max(0, Math.min(1, ((mouse.x - a.x) * dx + (mouse.y - a.y) * dy) / (d * d))); hit = Math.hypot(a.x + dx * t - mouse.x, a.y + dy * t - mouse.y) < reach * .55; }
+        if (!hit) waves.forEach(w => { if (Math.abs(Math.hypot((a.x + b.x) / 2 - w.x, (a.y + b.y) / 2 - w.y) - w.r) < 30 && w.r < w.max * .8) hit = true; });
+        if (hit) { if (!l.cut) l.hot = 1; l.cut = true; l.wait = now + 260 + (a.ph || 0) * 70; } else if (l.cut && now > l.wait) { l.cut = false; l.hot = .8; }
+        // let go fast, join again slowly
+        l.on += ((l.cut ? 0 : 1) - l.on) * (1 - Math.pow(l.cut ? .8 : .95, dt)); l.hot *= Math.pow(.96, dt);
+        if (l.cut || l.on < .99 || l.hot > .02) busy = true;
+        if (l.on < .02) return;
+        const e = Math.max(l.hot, a.hot * .8, b.hot * .8), h = l.on * .5;
+        const draw = (col, al, w) => {
+          c.strokeStyle = col; c.globalAlpha = al; c.lineWidth = w; c.beginPath();
+          if (l.on > .985) { c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); }
+          else { c.moveTo(a.x, a.y); c.lineTo(a.x + dx * h, a.y + dy * h); c.moveTo(b.x, b.y); c.lineTo(b.x - dx * h, b.y - dy * h); }
+          c.stroke();
+        };
+        const dim = Math.min(a.dim, b.dim); draw(REST, dim * .42 * (1 - e * .7), 1); if (e > .03) draw(GOLD, Math.min(1, e), 1.3);
+        if (l.on > .04 && l.on < .97) { c.fillStyle = GOLD; c.globalAlpha = .9 * (1 - l.on) + .1; [[a.x + dx * h, a.y + dy * h], [b.x - dx * h, b.y - dy * h]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 1.4, 0, TAU); c.fill(); }); }
       });
-      axons.forEach(o => {
-        const p = path(o), e = Math.max(o.a.e, o.b.e || 0) * .8, dim = Math.min(o.a.dim, o.b.dim || 1);
-        c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[2], p[3], p[4], p[5]);
-        c.globalAlpha = dim * .34; c.strokeStyle = REST; c.lineWidth = 1.1; c.stroke();
-        if (e > .03) { c.globalAlpha = e * .7; c.strokeStyle = GOLD; c.lineWidth = 1.4; c.stroke(); }
+      dots.forEach(n => {
+        const e = n.hot;
+        if (n.hub || e > .05) { c.globalAlpha = n.dim * (n.hub ? .16 : 0) + e * .22; c.fillStyle = GOLD; c.beginPath(); c.arc(n.x, n.y, n.r * 2.5 + e * 3, 0, TAU); c.fill(); }
+        c.globalAlpha = n.dim * (n.hub ? 1 : .85); c.fillStyle = n.hub || e > .25 ? GOLD : REST; c.beginPath(); c.arc(n.x, n.y, n.r + e * .9, 0, TAU); c.fill();
       });
-      // the pointer grows its own branches toward the closest cells
-      if (mouse) cells.filter(n => n.near > .02).sort((a, b) => b.near - a.near).slice(0, 5).forEach(n => {
-        const dx = n.x - mouse.x, dy = n.y - mouse.y, b = Math.sin(n.ph) * .3;
-        c.globalAlpha = Math.min(1, n.near * 1.5); c.strokeStyle = GOLD; c.lineWidth = .8 + n.near * 1.6;
-        c.beginPath(); c.moveTo(mouse.x, mouse.y); c.quadraticCurveTo(mouse.x + dx * .5 - dy * b, mouse.y + dy * .5 + dx * b, n.x, n.y); c.stroke();
-      });
-      cells.forEach(n => {
-        c.save(); c.translate(n.x, n.y); if (!reduce) c.rotate(Math.sin(now / 4200 + n.ph) * .05);
-        const { k, R } = n.a, z = R * (1 + n.e * .08);
-        c.globalAlpha = n.dim * .78 * (1 - n.e * .8); c.drawImage(k, -z, -z, z * 2, z * 2);
-        if (n.e > .02) { c.globalAlpha = Math.min(1, n.e * 1.1); c.drawImage(n.b.k, -z, -z, z * 2, z * 2); }
-        c.restore();
-      });
-      sparks = sparks.filter(s => {
-        s.t += dt * s.v; const p = path(s.o);
-        for (let i = 0; i < 9; i++) { const t = Math.min(1, s.t) - i * .028; if (t < 0) break; const [x, y] = at(p, s.rev ? 1 - t : t); c.globalAlpha = (1 - i / 9) ** 2; c.fillStyle = i ? GOLD : '#FFF3D9'; c.beginPath(); c.arc(x, y, 2.7 - i * .2, 0, TAU); c.fill(); }
-        if (s.t < 1) return true;
-        excite(s.rev ? s.o.a : s.o.b, now, s.hops); return false;
-      });
-      c.globalAlpha = 1; fire *= Math.exp(-dt / 700); logo.style.setProperty('--fire', fire < .02 ? 0 : fire.toFixed(2));
-      if (seen && !document.hidden && (!reduce || busy || mouse)) run();
+      c.globalAlpha = 1;
+      if (seen && !document.hidden && (!reduce || busy)) run();
     };
     const run = () => { if (!raf) raf = requestAnimationFrame(frame); };
     const point = e => { const r = hero.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; run(); };
     hero.addEventListener('pointermove', point, { passive: true });
-    hero.addEventListener('pointerdown', e => { // a click or tap wakes the whole neighbourhood
-      point(e); const m = mouse, now = performance.now();
-      cells.forEach(n => { const d = Math.hypot(n.x - m.x, n.y - m.y); if (d < 320) setTimeout(() => { n.wait = 0; excite(n, performance.now(), 3); run(); }, d * 1.3); });
-      if (e.pointerType !== 'mouse') setTimeout(() => { mouse = null; run(); }, 900);
+    hero.addEventListener('pointerdown', e => { // a click or tap sends a ring that breaks everything it crosses
+      point(e); waves.push({ x: mouse.x, y: mouse.y, r: 10, max: W < 861 ? 260 : 460 }); run();
+      if (e.pointerType !== 'mouse') setTimeout(() => { mouse = null; run(); }, 700);
     }, { passive: true });
     ['pointerleave', 'pointercancel'].forEach(k => hero.addEventListener(k, () => { mouse = null; run(); }));
     document.addEventListener('visibilitychange', run);

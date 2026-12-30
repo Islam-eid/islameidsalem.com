@@ -1221,8 +1221,23 @@ nav#nav .sx>*{font-size:17px}
 .asst{transition:transform .35s var(--ease),opacity .3s}
 .q-in .asst:not(.on){opacity:0;pointer-events:none;transform:scale(.8)}
 }
-/* social icons in the copyright bar: 44px targets, the bar keeps its height */
-.soc{display:flex;gap:4px;margin-block:-10px;margin-inline:-10px}
-.fbar .soc a{display:grid;place-items:center;width:44px;height:44px;color:var(--gold);border-radius:12px}
-.fbar .soc a:hover{color:var(--gold2)}
-.fbar .soc svg{width:34px;height:34px;stroke-width:1.6}
+/* social accounts: a row of their own between the footer columns and the copyright bar */
+.fsoc{border-top:1px solid #C9A56A33}
+footer .fsoc .wrap{display:flex;align-items:center;gap:8px 22px;padding-block:14px}
+footer .fsoc h3{margin:0}
+.soc{display:flex;flex-wrap:wrap;gap:4px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;color:var(--onN);border-radius:12px;transition:color .2s,transform .3s var(--ease)}
+footer .soc a:hover{color:var(--gold);transform:translateY(-2px)}
+/* contact page: one small card per account */
+.scards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.scard{position:relative;flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:12px;padding:24px 8px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--ivory);color:var(--navy);font-weight:600;font-size:15px;line-height:1.4;text-align:center;text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.scard svg{height:32px;color:var(--navy);transition:color .3s}
+@media(hover:hover){.scard:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--lift)}.scard:hover svg{color:var(--gold)}}
+.scard:active{transform:scale(.97)}
+@media(max-width:860px){
+ footer .fsoc .wrap{flex-direction:column;justify-content:center;gap:8px;padding-block:20px;text-align:center}
+ .soc{justify-content:center;gap:2px}
+ .scards{gap:10px}.scard{flex:0 0 calc((100% - 30px)/4);padding:16px 2px 13px;gap:9px;font-size:13px}.scard svg{height:28px}
+}
+@media(max-width:355px){.soc{max-width:190px}.scard{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.scard:hover,footer .soc a:hover{transform:none}}

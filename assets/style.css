@@ -1225,3 +1225,4 @@ nav#nav .sx>*{font-size:17px}
 .soc{display:flex;gap:4px;margin-block:-10px;margin-inline:-10px}
 .fbar .soc a{display:grid;place-items:center;width:44px;height:44px;color:var(--gold);border-radius:12px}
 .fbar .soc a:hover{color:var(--gold2)}
+.fbar .soc svg{width:34px;height:34px;stroke-width:1.6}
